@@ -5,29 +5,29 @@
 <text x="25" y="35" class="h">Most Used Languages</text>
 <mask id="m"><rect x="25" y="55" width="300" height="8" rx="5" fill="#fff"/></mask>
 <g mask="url(#m)">
-<rect x="25.00" y="55" width="130.60" height="8" fill="#00B4AB"/>
-<rect x="155.10" y="55" width="46.95" height="8" fill="#b07219"/>
-<rect x="201.56" y="55" width="45.94" height="8" fill="#3572A5"/>
-<rect x="246.99" y="55" width="27.76" height="8" fill="#178600"/>
-<rect x="274.25" y="55" width="18.58" height="8" fill="#e34c26"/>
-<rect x="292.33" y="55" width="17.98" height="8" fill="#F05138"/>
-<rect x="309.81" y="55" width="10.62" height="8" fill="#00ADD8"/>
-<rect x="319.94" y="55" width="5.56" height="8" fill="#DA5B0B"/>
+<rect x="25.00" y="55" width="121.96" height="8" fill="#00B4AB"/>
+<rect x="146.46" y="55" width="55.75" height="8" fill="#178600"/>
+<rect x="201.71" y="55" width="45.59" height="8" fill="#3572A5"/>
+<rect x="246.80" y="55" width="22.78" height="8" fill="#F05138"/>
+<rect x="269.08" y="55" width="22.56" height="8" fill="#e34c26"/>
+<rect x="291.14" y="55" width="22.25" height="8" fill="#b07219"/>
+<rect x="312.89" y="55" width="8.52" height="8" fill="#00ADD8"/>
+<rect x="320.91" y="55" width="4.59" height="8" fill="#DA5B0B"/>
 </g>
 <circle cx="30" cy="84" r="5" fill="#00B4AB"/>
-<text x="40" y="88" class="l">Dart 42.14%</text>
-<circle cx="180" cy="84" r="5" fill="#b07219"/>
-<text x="190" y="88" class="l">Java 15.04%</text>
+<text x="40" y="88" class="l">Dart 39.48%</text>
+<circle cx="180" cy="84" r="5" fill="#178600"/>
+<text x="190" y="88" class="l">C# 17.96%</text>
 <circle cx="30" cy="109" r="5" fill="#3572A5"/>
-<text x="40" y="113" class="l">Python 14.72%</text>
-<circle cx="180" cy="109" r="5" fill="#178600"/>
-<text x="190" y="113" class="l">C# 8.83%</text>
+<text x="40" y="113" class="l">Python 14.66%</text>
+<circle cx="180" cy="109" r="5" fill="#F05138"/>
+<text x="190" y="113" class="l">Swift 7.24%</text>
 <circle cx="30" cy="134" r="5" fill="#e34c26"/>
-<text x="40" y="138" class="l">HTML 5.86%</text>
-<circle cx="180" cy="134" r="5" fill="#F05138"/>
-<text x="190" y="138" class="l">Swift 5.66%</text>
+<text x="40" y="138" class="l">HTML 7.17%</text>
+<circle cx="180" cy="134" r="5" fill="#b07219"/>
+<text x="190" y="138" class="l">Java 7.07%</text>
 <circle cx="30" cy="159" r="5" fill="#00ADD8"/>
-<text x="40" y="163" class="l">Go 3.28%</text>
+<text x="40" y="163" class="l">Go 2.61%</text>
 <circle cx="180" cy="159" r="5" fill="#DA5B0B"/>
-<text x="190" y="163" class="l">Jupyter Notebook 1.64%</text>
+<text x="190" y="163" class="l">Jupyter Notebook 1.33%</text>
 </svg>
