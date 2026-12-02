@@ -91,7 +91,6 @@ More on the [portfolio](https://www.mostafijur-rahman.com/#work): KitchenNmbrs, 
 
 <p align="center">
   <a href="https://github.com/mostafijur566"><img height="165" src="https://streak-stats.demolab.com?user=mostafijur566&theme=tokyonight&hide_border=true" alt="GitHub streak"></a>
-  <a href="https://github.com/mostafijur566"><img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mostafijur566&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages"></a>
 </p>
 
 <p align="center">
