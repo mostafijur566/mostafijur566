@@ -20,6 +20,12 @@ TOP = 8
 # of inactivity, so the card reflects what is used now, not years ago.
 HALF_LIFE = 2.0
 
+# Repos whose latest push was housekeeping, not real work: use the date of the
+# last real change instead (YYYY-MM-DD).
+LAST_ACTIVE = {
+    "coffee_app_system": "2022-06-18",  # Dec 2026 push only removed a committed virtualenv
+}
+
 # Build tooling and Flutter platform scaffolding (desktop runners, iOS pods),
 # which would otherwise crowd out the languages actually written by hand.
 EXCLUDE = {
@@ -63,7 +69,8 @@ def collect():
             size = sum(langs.values())
             if not size:
                 continue
-            pushed = datetime.fromisoformat(repo["pushed_at"].replace("Z", "+00:00"))
+            when = LAST_ACTIVE.get(repo["name"], repo["pushed_at"]).replace("Z", "+00:00")
+            pushed = datetime.fromisoformat(when if "T" in when else when + "T00:00:00+00:00")
             age = (datetime.now(timezone.utc) - pushed).days / 365.25
             weight = 0.5 ** (age / HALF_LIFE)
             print(f'{repo["name"]}: pushed {pushed:%Y-%m}, weight {weight:.2f}, ' + ", ".join(sorted(langs, key=langs.get, reverse=True)[:3]))
