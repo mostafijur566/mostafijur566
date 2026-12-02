@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="195" viewBox="0 0 350 195" role="img" aria-labelledby="t">
 <title id="t">GitHub stats</title>
-<style>.h{font:700 17px "Segoe UI",Ubuntu,sans-serif;fill:#f4f4f6}.l{font:400 12px "Segoe UI",Ubuntu,sans-serif;fill:#c9cbd3}.v{font:700 12px "Segoe UI",Ubuntu,sans-serif;fill:#f4f4f6}.big{font:800 26px "Segoe UI",Ubuntu,sans-serif;fill:#ffb020}.cap{font:400 10.5px "Segoe UI",Ubuntu,sans-serif;fill:#9497a3}</style>
+<style>.h{font:700 17px "Segoe UI",Ubuntu,sans-serif;fill:#f4f4f6}.l{font:400 12px "Segoe UI",Ubuntu,sans-serif;fill:#c9cbd3}.v{font:700 12px "Segoe UI",Ubuntu,sans-serif;fill:#f4f4f6}.big{font:800 21px "Segoe UI",Ubuntu,sans-serif;fill:#ffb020}.cap{font:400 10.5px "Segoe UI",Ubuntu,sans-serif;fill:#9497a3}</style>
 <rect x="0.5" y="0.5" width="349" height="194" rx="10" fill="#13161c" stroke="#2a2d36"/>
 <rect x="25" y="22" width="4" height="16" rx="2" fill="#ffb020"/>
 <text x="37" y="35" class="h">GitHub Stats</text>
@@ -24,6 +24,6 @@
 <text x="225" y="172" class="v" text-anchor="end">21</text>
 <circle cx="290" cy="112" r="40" fill="none" stroke="#23262f" stroke-width="6"/>
 <circle cx="290" cy="112" r="40" fill="none" stroke="#ffb020" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5 999" transform="rotate(-90 290 112)"/>
-<text x="290" y="120" class="big" text-anchor="middle">3,879</text>
+<text x="290" y="119" class="big" text-anchor="middle">3,879</text>
 <text x="290" y="174" class="cap" text-anchor="middle">contributions · 1 yr</text>
 </svg>
