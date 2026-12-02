@@ -1,6 +1,7 @@
 """Build assets/top-langs.svg from the languages in the user's public repos.
 
-Each non-fork repo counts once, split by its language mix.
+Each non-fork repo counts once, split by its language mix and weighted by
+how recently it was pushed.
 
 Runs in GitHub Actions with the built-in GITHUB_TOKEN. No third-party service.
 """
@@ -8,12 +9,16 @@ import json
 import os
 import sys
 import urllib.request
+from datetime import datetime, timezone
 from html import escape
 
 USER = os.environ.get("GH_USER", "mostafijur566")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT = os.environ.get("OUT", "assets/top-langs.svg")
 TOP = 8
+# A repo counts fully if pushed recently; its weight halves every HALF_LIFE years
+# of inactivity, so the card reflects what is used now, not years ago.
+HALF_LIFE = 2.0
 
 # Build tooling and Flutter platform scaffolding (desktop runners, iOS pods),
 # which would otherwise crowd out the languages actually written by hand.
@@ -58,8 +63,12 @@ def collect():
             size = sum(langs.values())
             if not size:
                 continue
+            pushed = datetime.fromisoformat(repo["pushed_at"].replace("Z", "+00:00"))
+            age = (datetime.now(timezone.utc) - pushed).days / 365.25
+            weight = 0.5 ** (age / HALF_LIFE)
+            print(f'{repo["name"]}: pushed {pushed:%Y-%m}, weight {weight:.2f}, ' + ", ".join(sorted(langs, key=langs.get, reverse=True)[:3]))
             for lang, n in langs.items():
-                totals[lang] = totals.get(lang, 0) + n / size
+                totals[lang] = totals.get(lang, 0) + weight * n / size
         page += 1
     return totals
 
