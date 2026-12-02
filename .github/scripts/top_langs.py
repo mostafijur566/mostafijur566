@@ -1,5 +1,7 @@
 """Build assets/top-langs.svg from the languages in the user's public repos.
 
+Each non-fork repo counts once, split by its language mix.
+
 Runs in GitHub Actions with the built-in GITHUB_TOKEN. No third-party service.
 """
 import json
@@ -18,6 +20,7 @@ TOP = 8
 EXCLUDE = {
     "CMake", "C++", "Makefile", "Batchfile", "Dockerfile", "Procfile",
     "Objective-C", "Ruby", "PowerShell", "Shell", "Inno Setup",
+    "PureBasic",  # TensorFlow .pb model files, misdetected by GitHub
 }
 
 COLORS = {
@@ -48,11 +51,15 @@ def collect():
         for repo in repos:
             if repo.get("fork"):
                 continue
-            langs = get(repo["languages_url"])
-            print(f'{repo["name"]}: ' + ", ".join(f"{k}={v}" for k, v in sorted(langs.items(), key=lambda kv: -kv[1])[:4]))
-            for lang, size in langs.items():
-                if lang not in EXCLUDE:
-                    totals[lang] = totals.get(lang, 0) + size
+            # Every repo gets one equal vote, split by its own language mix.
+            # Raw byte counts let one repo with a committed virtualenv or a
+            # notebook full of outputs outweigh dozens of normal projects.
+            langs = {k: v for k, v in get(repo["languages_url"]).items() if k not in EXCLUDE}
+            size = sum(langs.values())
+            if not size:
+                continue
+            for lang, n in langs.items():
+                totals[lang] = totals.get(lang, 0) + n / size
         page += 1
     return totals
 
