@@ -113,7 +113,7 @@ def stats_svg(d):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">',
         '<title id="t">GitHub stats</title>',
         f'<style>.h{{font:700 17px {FONT};fill:{TEXT}}}.l{{font:400 12px {FONT};fill:{TEXT2}}}'
-        f'.v{{font:700 12px {FONT};fill:{TEXT}}}.big{{font:800 26px {FONT};fill:{ACCENT}}}.cap{{font:400 10.5px {FONT};fill:{MUTED}}}</style>',
+        f'.v{{font:700 12px {FONT};fill:{TEXT}}}.big{{font:800 21px {FONT};fill:{ACCENT}}}.cap{{font:400 10.5px {FONT};fill:{MUTED}}}</style>',
         f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
         f'<rect x="25" y="22" width="4" height="16" rx="2" fill="{ACCENT}"/>',
         f'<text x="37" y="35" class="h">GitHub Stats</text>',
@@ -128,7 +128,7 @@ def stats_svg(d):
     out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{TRACK}" stroke-width="6"/>')
     out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ACCENT}" stroke-width="6" stroke-linecap="round" '
                f'stroke-dasharray="{2 * 3.14159 * r * 0.75:.1f} 999" transform="rotate(-90 {cx} {cy})"/>')
-    out.append(f'<text x="{cx}" y="{cy + 8}" class="big" text-anchor="middle">{fmt(d["contributions"])}</text>')
+    out.append(f'<text x="{cx}" y="{cy + 7}" class="big" text-anchor="middle">{fmt(d["contributions"])}</text>')
     out.append(f'<text x="{cx}" y="{cy + 62}" class="cap" text-anchor="middle">contributions · 1 yr</text>')
     out.append("</svg>")
     return "\n".join(out) + "\n"

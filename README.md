@@ -90,7 +90,7 @@ More on the [portfolio](https://www.mostafijur-rahman.com/#work): KitchenNmbrs, 
 ### 📊 GitHub stats
 
 <p align="center">
-  <a href="https://github.com/mostafijur566"><img height="165" src="assets/stats.svg?v=1" alt="GitHub stats"></a>
+  <a href="https://github.com/mostafijur566"><img height="165" src="assets/stats.svg?v=2" alt="GitHub stats"></a>
   <a href="https://github.com/mostafijur566?tab=repositories"><img height="165" src="assets/top-langs.svg?v=2" alt="Most used languages"></a>
 </p>
 
