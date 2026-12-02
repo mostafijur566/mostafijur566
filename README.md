@@ -90,8 +90,16 @@ More on the [portfolio](https://www.mostafijur-rahman.com/#work): KitchenNmbrs, 
 ### 📊 GitHub stats
 
 <p align="center">
-  <a href="https://github.com/mostafijur566"><img height="165" src="https://streak-stats.demolab.com?user=mostafijur566&background=13161C&border=2A2D36&border_radius=10&stroke=2A2D36&ring=FFB020&fire=FF7A45&currStreakNum=F4F4F6&sideNums=FFB020&currStreakLabel=FFB020&sideLabels=C9CBD3&dates=9497A3" alt="GitHub streak"></a>
+  <a href="https://github.com/mostafijur566"><img height="165" src="assets/stats.svg?v=1" alt="GitHub stats"></a>
   <a href="https://github.com/mostafijur566?tab=repositories"><img height="165" src="assets/top-langs.svg?v=2" alt="Most used languages"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mostafijur566"><img height="165" src="https://streak-stats.demolab.com?user=mostafijur566&background=13161C&border=2A2D36&border_radius=10&stroke=2A2D36&ring=FFB020&fire=FF7A45&currStreakNum=F4F4F6&sideNums=FFB020&currStreakLabel=FFB020&sideLabels=C9CBD3&dates=9497A3" alt="GitHub streak"></a>
+</p>
+
+<p align="center">
+  <img width="100%" src="assets/activity.svg?v=1" alt="Contribution activity, last 60 days">
 </p>
 
 <p align="center">
