@@ -1,0 +1,94 @@
+"""Build assets/top-langs.svg from the languages in the user's public repos.
+
+Runs in GitHub Actions with the built-in GITHUB_TOKEN. No third-party service.
+"""
+import json
+import os
+import sys
+import urllib.request
+from html import escape
+
+USER = os.environ.get("GH_USER", "mostafijur566")
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+OUT = os.environ.get("OUT", "assets/top-langs.svg")
+TOP = 8
+
+# Build tooling and Flutter platform scaffolding (desktop runners, iOS pods),
+# which would otherwise crowd out the languages actually written by hand.
+EXCLUDE = {
+    "CMake", "C++", "Makefile", "Batchfile", "Dockerfile", "Procfile",
+    "Objective-C", "Ruby", "PowerShell", "Shell", "Inno Setup",
+}
+
+COLORS = {
+    "Dart": "#00B4AB", "C#": "#178600", "Python": "#3572A5", "Kotlin": "#A97BFF",
+    "Swift": "#F05138", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
+    "HTML": "#e34c26", "CSS": "#663399", "Java": "#b07219", "C": "#555555",
+    "Go": "#00ADD8", "PHP": "#4F5D95", "SCSS": "#c6538c", "Vue": "#41b883",
+    "Jupyter Notebook": "#DA5B0B", "TSQL": "#e38c00", "PLpgSQL": "#336790",
+}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "top-langs-card",
+        **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}),
+    })
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def collect():
+    totals, page = {}, 1
+    while True:
+        repos = get(f"https://api.github.com/users/{USER}/repos?type=owner&per_page=100&page={page}")
+        if not repos:
+            break
+        for repo in repos:
+            if repo.get("fork"):
+                continue
+            for lang, size in get(repo["languages_url"]).items():
+                if lang not in EXCLUDE:
+                    totals[lang] = totals.get(lang, 0) + size
+        page += 1
+    return totals
+
+
+def render(totals):
+    total = sum(totals.values()) or 1
+    langs = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)[:TOP]
+    shown = sum(v for _, v in langs) or 1
+    w, h, pad, bar_w = 350, 195, 25, 300
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">',
+        '<title id="t">Most used languages</title>',
+        f'<rect width="{w}" height="{h}" rx="4.5" fill="#1a1b27"/>',
+        '<style>.h{font:600 18px "Segoe UI",Ubuntu,sans-serif;fill:#70a5fd}'
+        '.l{font:400 11px "Segoe UI",Ubuntu,sans-serif;fill:#38bdae}</style>',
+        f'<text x="{pad}" y="35" class="h">Most Used Languages</text>',
+        f'<mask id="m"><rect x="{pad}" y="55" width="{bar_w}" height="8" rx="5" fill="#fff"/></mask>',
+        '<g mask="url(#m)">',
+    ]
+    x = pad
+    for lang, size in langs:
+        seg = bar_w * size / shown
+        parts.append(f'<rect x="{x:.2f}" y="55" width="{seg + 0.5:.2f}" height="8" fill="{COLORS.get(lang, "#8b8b8b")}"/>')
+        x += seg
+    parts.append("</g>")
+    for i, (lang, size) in enumerate(langs):
+        col, row = i % 2, i // 2
+        lx, ly = pad + col * 150, 88 + row * 25
+        pct = 100 * size / total
+        parts.append(f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{COLORS.get(lang, "#8b8b8b")}"/>')
+        parts.append(f'<text x="{lx + 15}" y="{ly}" class="l">{escape(lang)} {pct:.2f}%</text>')
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
+if __name__ == "__main__":
+    data = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else collect()
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w") as f:
+        f.write(render(data))
+    print(f"wrote {OUT}: {', '.join(sorted(data, key=data.get, reverse=True)[:TOP])}")

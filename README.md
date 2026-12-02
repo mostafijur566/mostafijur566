@@ -91,6 +91,7 @@ More on the [portfolio](https://www.mostafijur-rahman.com/#work): KitchenNmbrs, 
 
 <p align="center">
   <a href="https://github.com/mostafijur566"><img height="165" src="https://streak-stats.demolab.com?user=mostafijur566&theme=tokyonight&hide_border=true" alt="GitHub streak"></a>
+  <a href="https://github.com/mostafijur566?tab=repositories"><img height="165" src="assets/top-langs.svg" alt="Most used languages"></a>
 </p>
 
 <p align="center">
