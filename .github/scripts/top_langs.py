@@ -48,7 +48,9 @@ def collect():
         for repo in repos:
             if repo.get("fork"):
                 continue
-            for lang, size in get(repo["languages_url"]).items():
+            langs = get(repo["languages_url"])
+            print(f'{repo["name"]}: ' + ", ".join(f"{k}={v}" for k, v in sorted(langs.items(), key=lambda kv: -kv[1])[:4]))
+            for lang, size in langs.items():
                 if lang not in EXCLUDE:
                     totals[lang] = totals.get(lang, 0) + size
         page += 1
