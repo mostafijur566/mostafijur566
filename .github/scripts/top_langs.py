@@ -88,11 +88,14 @@ def render(totals):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">',
         '<title id="t">Most used languages</title>',
-        f'<rect width="{w}" height="{h}" rx="4.5" fill="#1a1b27"/>',
-        '<style>.h{font:600 18px "Segoe UI",Ubuntu,sans-serif;fill:#70a5fd}'
-        '.l{font:400 11px "Segoe UI",Ubuntu,sans-serif;fill:#38bdae}</style>',
-        f'<text x="{pad}" y="35" class="h">Most Used Languages</text>',
-        f'<mask id="m"><rect x="{pad}" y="55" width="{bar_w}" height="8" rx="5" fill="#fff"/></mask>',
+        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#13161c" stroke="#2a2d36"/>',
+        '<style>.h{font:700 17px "Segoe UI",Ubuntu,sans-serif;fill:#f4f4f6}'
+        '.l{font:400 11.5px "Segoe UI",Ubuntu,sans-serif;fill:#c9cbd3}'
+        '.p{fill:#9497a3}</style>',
+        f'<rect x="{pad}" y="22" width="4" height="16" rx="2" fill="#ffb020"/>',
+        f'<text x="{pad + 12}" y="35" class="h">Most Used Languages</text>',
+        f'<rect x="{pad}" y="55" width="{bar_w}" height="8" rx="4" fill="#23262f"/>',
+        f'<mask id="m"><rect x="{pad}" y="55" width="{bar_w}" height="8" rx="4" fill="#fff"/></mask>',
         '<g mask="url(#m)">',
     ]
     x = pad
@@ -106,7 +109,7 @@ def render(totals):
         lx, ly = pad + col * 150, 88 + row * 25
         pct = 100 * size / total
         parts.append(f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{COLORS.get(lang, "#8b8b8b")}"/>')
-        parts.append(f'<text x="{lx + 15}" y="{ly}" class="l">{escape(lang)} {pct:.2f}%</text>')
+        parts.append(f'<text x="{lx + 15}" y="{ly}" class="l">{escape(lang)} <tspan class="p">{pct:.1f}%</tspan></text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
