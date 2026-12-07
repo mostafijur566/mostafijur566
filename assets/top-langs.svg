@@ -7,9 +7,9 @@
 <rect x="25" y="55" width="300" height="8" rx="4" fill="#23262f"/>
 <mask id="m"><rect x="25" y="55" width="300" height="8" rx="4" fill="#fff"/></mask>
 <g mask="url(#m)">
-<rect x="25.00" y="55" width="126.79" height="8" fill="#00B4AB"/>
-<rect x="151.29" y="55" width="57.96" height="8" fill="#178600"/>
-<rect x="208.75" y="55" width="35.52" height="8" fill="#3572A5"/>
+<rect x="25.00" y="55" width="126.78" height="8" fill="#00B4AB"/>
+<rect x="151.28" y="55" width="57.96" height="8" fill="#178600"/>
+<rect x="208.74" y="55" width="35.53" height="8" fill="#3572A5"/>
 <rect x="243.77" y="55" width="23.66" height="8" fill="#F05138"/>
 <rect x="266.93" y="55" width="23.37" height="8" fill="#e34c26"/>
 <rect x="289.80" y="55" width="23.11" height="8" fill="#b07219"/>
